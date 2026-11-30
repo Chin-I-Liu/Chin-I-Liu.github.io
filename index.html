@@ -19,10 +19,12 @@
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-  <!-- Google Fonts: DM Sans (Body) & Source Serif 4 (Headings) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <!-- Self-hosted fonts: DM Sans (body) & Source Serif 4 (headings) -->
+  <link rel="preload" href="assets/fonts/dm-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/source-serif-4-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="content/profile.md" as="fetch" crossorigin>
+  <link rel="preload" href="content/main.md" as="fetch" crossorigin>
+  <link rel="preload" href="images/avatar.svg" as="image" type="image/svg+xml">
 
   <!-- (Optional) Analytics: GoatCounter, Google Analytics, Umami, etc. -->
   <!--
@@ -30,6 +32,46 @@
   -->
 
   <style>
+    /* ==========================================================================
+       SELF-HOSTED FONTS
+       Latin subsets only; Chinese glyphs fall back to the system font stack.
+       ========================================================================== */
+    @font-face {
+      font-family: "DM Sans";
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("assets/fonts/dm-sans-normal-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    @font-face {
+      font-family: "DM Sans";
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/dm-sans-italic-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    @font-face {
+      font-family: "Source Serif 4";
+      font-style: normal;
+      font-weight: 600 700;
+      font-display: swap;
+      src: url("assets/fonts/source-serif-4-normal-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    @font-face {
+      font-family: "Source Serif 4";
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/source-serif-4-italic-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
     /* ==========================================================================
        THEME & DESIGN SYSTEM TOKENS
        Easily switch your personal theme by changing these color variables.
@@ -68,7 +110,7 @@
       --accent-border: #e4e4e7;
       */
 
-      --link-color: #5b5b93;
+      --link-color: #5f5fa8;
       --border-color: #cbd5e1;
       --border-light: #e2e8f0;
       --bg-page: #f1f4f9;
@@ -77,7 +119,42 @@
       --callout-bg: #f5f5fb;
       --callout-border: #dcdcf0;
       --callout-text: #3f3f63;
+      --nav-bg: rgba(255, 255, 255, 0.78);
+      --nav-border: rgba(226, 232, 240, 0.9);
+      --container-bg: rgba(255, 255, 255, 0.96);
+      --container-border: rgba(255, 255, 255, 0.95);
+      --ccf-bg: #fffbeb;
+      --ccf-text: #b45309;
+      --ccf-border: #fcd34d;
       --max-width: 1080px;
+      color-scheme: light;
+    }
+
+    html[data-theme="dark"] {
+      --primary-text: #e8e9f2;
+      --secondary-text: #b8bac9;
+      --muted-text: #8f93a6;
+      --link-color: #b0b0e8;
+      --border-color: #3a3d50;
+      --border-light: #2c2f3e;
+      --bg-page: #0f1118;
+      --card-bg: #181a24;
+      --card-inner-bg: #1d1f2c;
+      --callout-bg: #1c1e2d;
+      --callout-border: #343750;
+      --callout-text: #c9cbe0;
+      --accent-color: #a7a7e0;
+      --accent-hover: #b9b9ef;
+      --accent-bg: #24243a;
+      --accent-border: #3d3d5c;
+      --nav-bg: rgba(22, 24, 34, 0.82);
+      --nav-border: rgba(60, 64, 82, 0.9);
+      --container-bg: rgba(24, 26, 36, 0.96);
+      --container-border: rgba(60, 64, 82, 0.8);
+      --ccf-bg: #2e2617;
+      --ccf-text: #f0c56a;
+      --ccf-border: #6b5420;
+      color-scheme: dark;
     }
 
     * {
@@ -117,10 +194,10 @@
       width: fit-content;
       max-width: min(calc(100% - 28px), var(--max-width));
       margin: 0 auto;
-      background: rgba(255, 255, 255, 0.78);
+      background: var(--nav-bg);
       -webkit-backdrop-filter: blur(24px) saturate(160%);
       backdrop-filter: blur(24px) saturate(160%);
-      border: 1px solid rgba(226, 232, 240, 0.9);
+      border: 1px solid var(--nav-border);
       border-radius: 999px;
       box-shadow:
         0 4px 6px -1px rgba(15, 23, 42, 0.04),
@@ -185,7 +262,7 @@
       padding: 5px 11px;
       font-size: 0.82rem;
       font-weight: 600;
-      color: #64748b;
+      color: var(--muted-text);
       border-radius: 999px;
       text-decoration: none;
       white-space: nowrap;
@@ -194,7 +271,7 @@
 
     .nav-links a:hover {
       color: var(--primary-text);
-      background: rgba(15, 23, 42, 0.05);
+      background: rgba(148, 163, 184, 0.14);
       text-decoration: none;
     }
 
@@ -205,6 +282,56 @@
       text-decoration: none;
     }
 
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      margin-left: 4px;
+      padding: 0;
+      color: var(--secondary-text);
+      background: var(--card-inner-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .theme-toggle:hover {
+      color: var(--accent-color);
+      background: var(--accent-bg);
+      border-color: var(--accent-border);
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent-color);
+      outline-offset: 2px;
+    }
+
+    .theme-toggle svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .theme-toggle .icon-moon {
+      display: none;
+    }
+
+    html[data-theme="dark"] .theme-toggle .icon-sun {
+      display: none;
+    }
+
+    html[data-theme="dark"] .theme-toggle .icon-moon {
+      display: inline;
+    }
+
     /* ==========================================================================
        MAIN CONTAINER CARD (SCHEME A FROSTED GLASS)
        ========================================================================== */
@@ -212,10 +339,8 @@
       max-width: var(--max-width);
       margin: 32px auto 48px;
       padding: 44px 50px 52px;
-      background: rgba(255, 255, 255, 0.96);
-      -webkit-backdrop-filter: blur(16px);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: var(--container-bg);
+      border: 1px solid var(--container-border);
       border-radius: 22px;
       box-shadow:
         0 0 0 1px rgba(203, 213, 225, 0.6),
@@ -244,7 +369,7 @@
       height: 104px;
       object-fit: cover;
       border-radius: 50%;
-      border: 3px solid #ffffff;
+      border: 3px solid var(--card-bg);
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(226, 232, 240, 0.8);
       flex-shrink: 0;
       transition: transform 0.25s ease;
@@ -272,7 +397,7 @@
 
     .profile-research {
       margin: 0 0 5px;
-      color: #334155;
+      color: var(--secondary-text);
       font-size: 0.92rem;
       line-height: 1.5;
     }
@@ -309,9 +434,9 @@
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
-      border: 1px solid #d8e0ea;
-      background: #ffffff;
-      color: #334155;
+      border: 1px solid var(--border-light);
+      background: var(--card-inner-bg);
+      color: var(--secondary-text);
       text-decoration: none;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
       transition: all 0.18s ease;
@@ -366,16 +491,23 @@
 
     a {
       color: var(--link-color);
-      text-decoration: none;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(119, 119, 170, 0.4);
     }
 
     a:hover {
-      text-decoration: underline;
+      text-decoration-color: currentColor;
+    }
+
+    html[data-theme="dark"] a {
+      text-decoration-color: rgba(176, 176, 232, 0.45);
     }
 
     .lead {
       font-size: 0.96rem;
-      color: #334155;
+      color: var(--secondary-text);
       margin-top: 8px;
       line-height: 1.7;
     }
@@ -447,7 +579,7 @@
        EXPERIENCE & EDUCATION CARDS
        ========================================================================== */
     .exp-card {
-      background: #ffffff;
+      background: var(--card-inner-bg);
       border: 1px solid var(--border-light);
       border-radius: 14px;
       padding: 16px 20px;
@@ -461,7 +593,7 @@
 
     .exp-card:hover {
       transform: translateY(-2px);
-      border-color: #cbd5e1;
+      border-color: var(--border-color);
       box-shadow: 0 8px 22px -4px rgba(15, 23, 42, 0.08);
     }
 
@@ -504,8 +636,8 @@
       height: 20px;
       object-fit: contain;
       border-radius: 4px;
-      background: #fff;
-      border: 1px solid #e2e8f0;
+      background: var(--card-inner-bg);
+      border: 1px solid var(--border-light);
       padding: 2px;
       flex-shrink: 0;
     }
@@ -521,7 +653,7 @@
        WORKING PAPERS / PREPRINT MINI CARDS
        ========================================================================== */
     .mini-card {
-      background: #ffffff;
+      background: var(--card-inner-bg);
       border: 1px solid var(--border-light);
       border-left: 4px solid var(--accent-color);
       border-radius: 12px;
@@ -535,7 +667,7 @@
       transform: translateX(4px);
       box-shadow: 0 6px 18px -3px rgba(15, 23, 42, 0.08);
       border-left-color: var(--accent-hover);
-      border-color: #cbd5e1;
+      border-color: var(--border-color);
     }
 
     .mini-card-title {
@@ -574,7 +706,7 @@
     }
 
     .service-tile {
-      background: #ffffff;
+      background: var(--card-inner-bg);
       border: 1px solid var(--border-light);
       border-radius: 12px;
       padding: 13px 16px;
@@ -590,7 +722,7 @@
     .service-tile:hover {
       transform: translateY(-2px);
       box-shadow: 0 6px 18px -2px rgba(15, 23, 42, 0.08);
-      border-color: #cbd5e1;
+      border-color: var(--border-color);
     }
 
     .tile-header {
@@ -604,7 +736,7 @@
       font-family: var(--font-heading);
       font-weight: 700;
       font-size: 1.05rem;
-      color: #0f172a;
+      color: var(--primary-text);
       letter-spacing: -0.01em;
     }
 
@@ -638,7 +770,7 @@
 
     .tile-full-name {
       font-size: 0.76rem;
-      color: #64748b;
+      color: var(--muted-text);
       line-height: 1.35;
     }
 
@@ -661,7 +793,7 @@
       }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 768px) {
       .service-grid {
         grid-template-columns: 1fr;
       }
@@ -683,6 +815,36 @@
 
       .nav-links a .nav-label-short {
         display: inline;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .site-nav {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: var(--card-bg);
+      }
+
+      .theme-toggle {
+        position: fixed;
+        right: 16px;
+        bottom: 18px;
+        width: 42px;
+        height: 42px;
+        margin: 0;
+        z-index: 120;
+        background: var(--card-bg);
+        border-color: var(--border-light);
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+      }
+
+      .theme-toggle svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      html[data-theme="dark"] .theme-toggle {
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
       }
     }
 
@@ -711,7 +873,7 @@
       padding: 16px 20px;
       border: 1px dashed var(--border-color);
       border-radius: 14px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(248, 250, 252, 0.92));
+      background: linear-gradient(180deg, var(--card-inner-bg), var(--card-bg));
     }
 
     .publication-empty-icon {
@@ -781,7 +943,7 @@
       display: flex;
       flex-direction: row;
       align-items: center;
-      background: #ffffff;
+      background: var(--card-inner-bg);
       border: 1px solid var(--border-light);
       border-radius: 14px;
       padding: 16px;
@@ -794,7 +956,7 @@
     .paper-card:hover {
       box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
       transform: translateY(-2px);
-      border-color: #cbd5e1;
+      border-color: var(--border-color);
     }
 
     .paper-image-container {
@@ -802,7 +964,7 @@
       border-radius: 8px;
       overflow: hidden;
       border: 1px solid var(--border-light);
-      background: #ffffff;
+      background: var(--card-inner-bg);
     }
 
     .paper-image-container img {
@@ -863,9 +1025,9 @@
     }
 
     .ccf-badge {
-      background: #fffbeb;
-      color: #b45309;
-      border: 1px solid #fcd34d;
+      background: var(--ccf-bg);
+      color: var(--ccf-text);
+      border: 1px solid var(--ccf-border);
       padding: 2.5px 8px;
       border-radius: 6px;
       font-size: 0.78rem;
@@ -884,13 +1046,13 @@
       display: inline-flex;
       align-items: center;
       padding: 3.5px 12px;
-      border: 1px solid #d8e0ea;
+      border: 1px solid var(--border-light);
       border-radius: 999px;
       font-size: 0.79rem;
       font-weight: 600;
-      color: #334155;
+      color: var(--secondary-text);
       text-decoration: none;
-      background: #fff;
+      background: var(--card-inner-bg);
       transition: all 0.18s ease;
       gap: 5px;
     }
@@ -903,19 +1065,19 @@
     }
 
     .paper-btn-primary {
-      background: #0f172a;
-      border-color: #0f172a;
-      color: #ffffff;
+      background: var(--primary-text);
+      border-color: var(--primary-text);
+      color: var(--card-bg);
     }
 
     .paper-btn-primary:hover {
-      background: #1e293b;
-      border-color: #1e293b;
-      color: #ffffff;
+      background: var(--secondary-text);
+      border-color: var(--secondary-text);
+      color: var(--card-bg);
     }
 
     .paper-btn-secondary {
-      background: #fff;
+      background: var(--card-inner-bg);
       border-color: var(--accent-border);
       color: var(--accent-color);
     }
@@ -976,6 +1138,35 @@
     }
 
     /* ==========================================================================
+       DARK THEME OVERRIDES
+       ========================================================================== */
+    html[data-theme="dark"] body {
+      background-image:
+        radial-gradient(at 12% 12%, rgba(119, 119, 170, 0.16) 0px, transparent 42%),
+        radial-gradient(at 88% 14%, rgba(90, 110, 200, 0.10) 0px, transparent 42%),
+        radial-gradient(at 50% 60%, rgba(119, 119, 170, 0.07) 0px, transparent 50%),
+        radial-gradient(rgba(148, 163, 184, 0.16) 1.2px, transparent 1.2px);
+    }
+
+    html[data-theme="dark"] .site-nav {
+      box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.3),
+        0 12px 28px -4px rgba(0, 0, 0, 0.45);
+    }
+
+    html[data-theme="dark"] .main-container {
+      box-shadow:
+        0 0 0 1px rgba(60, 64, 82, 0.55),
+        0 20px 48px -8px rgba(0, 0, 0, 0.5);
+    }
+
+    html[data-theme="dark"] .profile-avatar {
+      box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(60, 64, 82, 0.8);
+    }
+
+    /* ==========================================================================
        RESPONSIVE ADJUSTMENTS
        ========================================================================== */
     @media (max-width: 768px) {
@@ -1020,6 +1211,18 @@
       }
     }
   </style>
+  <script>
+    // Apply the saved or system theme before first paint to avoid a flash.
+    (function () {
+      try {
+        var stored = localStorage.getItem("theme");
+        var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
 </head>
 <body>
   <!-- Sticky Top Glassmorphism Navigation -->
@@ -1040,6 +1243,10 @@
         <a href="#honors"><span class="nav-label-full">Honors</span><span class="nav-label-short">Honors</span></a>
         <a href="#teaching"><span class="nav-label-full">Teaching</span><span class="nav-label-short">Teach</span></a>
       </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light / dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.6M12 18.8v2.6M4.2 12H1.6M22.4 12h-2.6M6.4 6.4 4.6 4.6M19.4 19.4l-1.8-1.8M17.6 6.4l1.8-1.8M4.6 19.4l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+      </button>
     </div>
   </nav>
 
@@ -1054,12 +1261,30 @@
     <p>© <span id="current-year">2026</span> Jinyi Liu · Built with <a href="https://github.com/Laip11/academic-homepage-template" target="_blank" rel="noopener noreferrer">Academic Homepage Template</a></p>
   </footer>
 
-  <!-- Marked Markdown Parser CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
   <script>
     // Set Current Year in Footer
     const yearSpan = document.getElementById("current-year");
     if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+
+    // Light / Dark Theme Toggle
+    const themeToggle = document.getElementById("theme-toggle");
+    if (themeToggle) {
+      themeToggle.addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const nextTheme = isDark ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", nextTheme);
+        try {
+          localStorage.setItem("theme", nextTheme);
+        } catch (error) {
+          // Ignore storage errors (private mode, etc.)
+        }
+        themeToggle.setAttribute(
+          "aria-label",
+          nextTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+        );
+      });
+    }
 
     // Scroll Reveal for Staggered Animation
     function initScrollReveal() {
@@ -1351,8 +1576,8 @@
       });
     }
 
-    // Markdown Loader
-    async function loadFragment(path, mountNode, errorMessage, useMarked = true) {
+    // HTML Fragment Loader
+    async function loadFragment(path, mountNode, errorMessage) {
       if (!mountNode) return;
       try {
         const response = await fetch(path, { cache: "no-cache" });
@@ -1360,7 +1585,7 @@
           throw new Error(`Failed to load ${path}`);
         }
         const source = await response.text();
-        mountNode.innerHTML = useMarked ? marked.parse(source) : source;
+        mountNode.innerHTML = source;
       } catch (error) {
         mountNode.innerHTML = `<p style="color: #ef4444; padding: 20px 0;">${errorMessage} (${error.message})</p>`;
       }
@@ -1370,8 +1595,7 @@
       await loadFragment(
         "content/profile.md",
         document.getElementById("profile-header"),
-        "Failed to load profile. Please run via a local web server (e.g., python3 -m http.server).",
-        false
+        "Failed to load profile. Please run via a local web server (e.g., python3 -m http.server)."
       );
     }
 
@@ -1379,8 +1603,7 @@
       await loadFragment(
         "content/main.md",
         document.getElementById("main-content"),
-        "Failed to load main content. Please run via a local web server (e.g., python3 -m http.server).",
-        true
+        "Failed to load main content. Please run via a local web server (e.g., python3 -m http.server)."
       );
     }
 

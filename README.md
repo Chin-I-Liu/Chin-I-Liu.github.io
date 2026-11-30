@@ -4,6 +4,8 @@
   <strong>A modern, zero-build, elegant academic personal homepage template for researchers, Ph.D. students, and academics.</strong>
 </p>
 
+> **Note:** In this site, `content/profile.md` and `content/main.md` are HTML fragments injected directly into the page (no Markdown parsing).
+
 <p align="center">
   <a href="https://laip11.github.io/academic-homepage-template/"><strong>🔗 Live Demo Preview</strong></a> •
   <a href="#key-features">Key Features</a> •
@@ -20,7 +22,7 @@
 
 ## ✨ Key Features
 
-- ⚡ **Zero-Build Architecture**: No Node.js, no Ruby, no Jekyll, no Hugo. Just standard modern HTML, CSS, JavaScript, and Markdown. Push to GitHub and your site is instantly live!
+- ⚡ **Zero-Build Architecture**: No Node.js, no Ruby, no Jekyll, no Hugo. Just standard modern HTML, CSS, and JavaScript. Push to GitHub and your site is instantly live!
 - 🎨 **Modern Academic Aesthetic**: 
   - Typographic pairing inspired by top research institutions: **Source Serif 4** (classic editorial headings) and **DM Sans** (clean, readable body text).
   - **Floating Dynamic Island Navigation**: Pill-shaped glassmorphic floating header (Apple / Linear style) with deterministic, bidirectional scroll-spy tracking for smooth, zero-flicker section highlighting both downward and upward.
