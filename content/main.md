@@ -5,7 +5,7 @@
 
 <p class="lead">
   Hello! I am <strong>Jinyi Liu (刘金奕)</strong>, an undergraduate student majoring in
-  Computer Science at <strong>Beihang University</strong>. My interests lie in
+  Computer Science and Technology at <strong>Beihang University</strong>. My interests lie in
   <strong>Artificial Intelligence</strong>, with a particular focus on
   <strong>post-training</strong>.
 </p>

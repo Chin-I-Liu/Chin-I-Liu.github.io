@@ -1,7 +1,7 @@
 <img class="profile-avatar" src="images/avatar.svg" alt="Jinyi Liu avatar">
 <div>
   <h1 class="profile-name">Jinyi Liu (刘金奕)</h1>
-  <p class="profile-role">Undergraduate Student in Computer Science @ Beihang University</p>
+  <p class="profile-role">Undergraduate Student in Computer Science and Technology @ Beihang University</p>
   <p class="profile-research"><span class="label-strong">Research:</span> Artificial Intelligence · Post-Training</p>
   <div class="quick-links">
     <!-- Email -->
