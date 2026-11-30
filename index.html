@@ -13,8 +13,8 @@
   <meta property="og:title" content="Jinyi Liu's Homepage">
   <meta property="og:description" content="Personal academic homepage of Jinyi Liu, undergraduate student in Computer Science at Beihang University.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://academic.samuflore.top/">
-  <meta property="og:image" content="https://academic.samuflore.top/images/avatar.svg">
+  <meta property="og:url" content="https://chin-i-liu.github.io/">
+  <meta property="og:image" content="https://chin-i-liu.github.io/images/avatar.svg">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -646,6 +646,21 @@
       display: none;
     }
 
+    @media (max-width: 480px) {
+      .nav-brand {
+        display: none;
+      }
+
+      .nav-inner {
+        justify-content: center;
+      }
+
+      .nav-links a {
+        padding: 5px 6px;
+        font-size: 0.76rem;
+      }
+    }
+
     @media (max-width: 600px) {
       .service-grid {
         grid-template-columns: 1fr;
@@ -1020,6 +1035,7 @@
       <div class="nav-links">
         <a href="#about-me"><span class="nav-label-full">About</span><span class="nav-label-short">About</span></a>
         <a href="#education"><span class="nav-label-full">Education</span><span class="nav-label-short">Edu.</span></a>
+        <a href="#experience"><span class="nav-label-full">Experience</span><span class="nav-label-short">Exp.</span></a>
         <a href="#publications"><span class="nav-label-full">Publications</span><span class="nav-label-short">Pubs</span></a>
         <a href="#honors"><span class="nav-label-full">Honors</span><span class="nav-label-short">Honors</span></a>
         <a href="#teaching"><span class="nav-label-full">Teaching</span><span class="nav-label-short">Teach</span></a>

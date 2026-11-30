@@ -34,6 +34,20 @@
 </div>
 
 <!-- ==========================================================================
+     EXPERIENCE
+     ========================================================================== -->
+<h1 id="experience" class="section-title">💼 Experience</h1>
+
+<div class="exp-card">
+  <div class="exp-header">
+    <div class="exp-title">Research Assistant</div>
+    <div class="exp-date">Aug. 2026</div>
+  </div>
+  <div class="exp-org">Lingang Laboratory · Shanghai, China</div>
+  <div class="exp-desc">Conducted eye-tracking analysis, developed micro-expression recognition programs, and built game-based paradigms to elicit participants' emotions.</div>
+</div>
+
+<!-- ==========================================================================
      PUBLICATIONS
      ========================================================================== -->
 <h1 id="publications" class="section-title">📝 Publications</h1>
