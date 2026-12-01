@@ -31,7 +31,7 @@
     <div class="exp-title">B.Eng. in Computer Science and Technology</div>
     <div class="exp-date">Sep. 2024 - Present</div>
   </div>
-  <div class="exp-org"><span><a href="https://www.buaa.edu.cn/" target="_blank" rel="noopener noreferrer">Beihang University</a> · <a href="https://scse.buaa.edu.cn/" target="_blank" rel="noopener noreferrer">School of Computer Science and Engineering</a> · Beijing, China</span></div>
+  <div class="exp-org"><span><a href="https://www.buaa.edu.cn/" target="_blank" rel="noopener noreferrer">Beihang University</a>, <a href="https://scse.buaa.edu.cn/" target="_blank" rel="noopener noreferrer">School of Computer Science and Engineering</a>, Beijing, China</span></div>
 </div>
 
 <!-- ==========================================================================
@@ -45,7 +45,7 @@
     <div class="exp-date">Aug. 2026 - Oct. 2026</div>
   </div>
   <div class="exp-org"><span><a href="https://www.lglab.ac.cn/" target="_blank" rel="noopener noreferrer">Lingang Laboratory</a> · Shanghai, China</span></div>
-  <div class="exp-desc">Three-month research internship. Conducted eye-tracking analysis, developed micro-expression recognition programs, and built game-based paradigms to elicit participants' emotions.</div>
+  <div class="exp-desc">Research internship. Conducted eye-tracking analysis, developed micro-expression recognition programs, and built game-based paradigms to elicit participants' emotions.</div>
 </div>
 
 <!-- ==========================================================================
@@ -87,7 +87,7 @@
      ========================================================================== -->
 <h1 id="honors" class="section-title">🎖 Honors and Awards</h1>
 <ul class="modern-list">
-  <li><span class="modern-list-date">2025</span><span class="modern-list-content"><a href="https://www.buaa.edu.cn/jyjx/bksjy1/tsxm/sy.htm" target="_blank" rel="noopener noreferrer">北京航空航天大学传源书院</a>二等奖学金 (Second Prize Scholarship, Chuanyuan College)</span></li>
+  <li><span class="modern-list-date">2025</span><span class="modern-list-content"><a href="https://www.buaa.edu.cn/info/1104/1815.htm" target="_blank" rel="noopener noreferrer">北京航空航天大学传源书院</a>二等奖学金 (Second Prize Scholarship, Chuanyuan College)</span></li>
 </ul>
 
 <!-- ==========================================================================
